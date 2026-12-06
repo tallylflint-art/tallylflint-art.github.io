@@ -16,5 +16,11 @@ window.ANTISCAM_SCAM_NUMBERS = [
     "label": "Fake $1,200 NestNegotiate loan text — loan bait claiming a loan was accepted",
     "number": "+18449064483",
     "source": "customer report"
+  },
+  {
+    "date_reported": "2026-12-06",
+    "label": "Fake $760 Daylendzone loan text — loan bait asking you to verify to proceed",
+    "number": "+18334991431",
+    "source": "customer report"
   }
 ];

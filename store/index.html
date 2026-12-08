@@ -18,6 +18,8 @@ a{color:#0b4da2}
 .red{background:#7a1c1c}
 .dark{background:#333}
 .freeb{background:#fff;color:#1c7a1c;border:3px solid #1c7a1c}
+.sharebtn{display:block;width:100%;font:inherit;color:#fff;text-align:center;font-weight:bold;font-size:1.15em;padding:.9em 1em;border:none;border-radius:12px;margin:.8em 0;cursor:pointer;background:#b35c00}
+.sharebtn small{display:block;font-weight:normal;font-size:.72em;margin-top:.3em;line-height:1.45}
 footer{border-top:1px solid #999;margin-top:2em;padding-top:1em}
 .small{font-size:.85em;color:#444}
 </style>
@@ -50,11 +52,15 @@ footer{border-top:1px solid #999;margin-top:2em;padding-top:1em}
 </section>
 <p><strong>Plain and simple:</strong> tap the one you want. Every button goes straight to that product's secure pay page. No hunting, no maze.</p>
 
+<button class="sharebtn" onclick="shareStore()">📤 SEND THIS STORE TO SOMEONE WHO NEEDS IT<small>Know somebody who keeps getting sketchy messages? One tap sends them this whole store.</small></button>
+<p class="small">Want to send just ONE product instead? Use the <a href="https://tallylflint-art.github.io/share/">one-tap share page</a> — tap a product, forward it, done.</p>
+
 <h2>Scam checks — a real team checks your messages</h2>
 <a class="buybtn green" href="https://buy.stripe.com/5kQ6oJfdb1nH8zLfCW28806">STARTER CHECK — $10<small>Our team hand-checks your suspicious message and phone number, and explains every red flag in plain words.</small></a>
 <a class="buybtn blue" href="https://buy.stripe.com/8x2bJ34yx9Ud6rDaiC28807">BASIC AUDIT — $19.99<small>Up to 10 emails plus your suspicious numbers, checked by our team. Includes the Phone Cleaner app.</small></a>
 <a class="buybtn red" href="https://buy.stripe.com/8x214p0ih6I117j62m28801">DEEP CLEAN — $99<small>The full sweep of your inbox and phone by our team. For when the sketchy messages won't stop.</small></a>
 <a class="buybtn freeb" href="https://tallylflint-art.github.io/checker/">FREE CHECKER — $0<small>Check one message or number yourself, right now. Free and unlimited. Plus one free hand-check sample by email — send it to tallylflint@gmail.com.</small></a>
+<p class="small"><strong>How the free checker works:</strong> 1) Copy the sketchy message. 2) Paste it in the checker. 3) Get your scam score. That's it — three steps.</p>
 <p class="small">Every paid check is ONE payment — never a subscription — with a 30-day money-back guarantee.</p>
 
 <h2>Backup power — solar that works when the lights go out</h2>
@@ -77,6 +83,12 @@ footer{border-top:1px solid #999;margin-top:2em;padding-top:1em}
 <h2>For business owners — a movie-style video ad for your shop</h2>
 <a class="buybtn blue" href="https://tallylflint-art.github.io/video-service/">BUSINESS PROMO VIDEO — $99<small>One short movie-style video ad for your business, made by our team from words — no camera crew. Ready to post on Facebook and Instagram. Tap to watch a sample and order. One-time payment — NOT a subscription.</small></a>
 
+<h2 id="sponsor">Sponsor AntiScam™ — help keep the free checker free</h2>
+<p>AntiScam™ is a small Columbus, Georgia company with one mission: help seniors and kids spot scams before they cost money. The checker is free for everybody, forever — sponsors are the neighbors and businesses who help pay for that. Pick a level below. Every sponsor payment is <strong>one payment — not a subscription</strong>.</p>
+<a class="buybtn green" href="https://buy.stripe.com/14A7sNd538Q9g2dgH028803">COMMUNITY SPONSOR — $25<small>Stand with us. Your $25 helps keep free scam help free for every senior and family who needs it.</small></a>
+<a class="buybtn blue" href="https://buy.stripe.com/4gM3cx0ihgiB9DPaiC28804">FOUNDING SPONSOR — $50<small>A founding hand under the mission — you were here early, helping AntiScam™ grow its free help.</small></a>
+<a class="buybtn red" href="https://buy.stripe.com/bJe28taWVd6paHTgH028805">PRESENTING SPONSOR — $150<small>Our top sponsor level — the strongest backing for free scam protection in our community.</small></a>
+
 <h2>Not sure which one?</h2>
 <p>Email our team at <strong>tallylflint@gmail.com</strong> and tell us what happened — a real person replies and points you to the right one. Or start with the free checker above.</p>
 
@@ -94,12 +106,14 @@ footer{border-top:1px solid #999;margin-top:2em;padding-top:1em}
 <p style="margin:.4em 0"><a href="https://tallylflint-art.github.io/porch-watch/" style="font-size:1.12em;color:#2b6cb0">🔔 Porch Watch Doorbells — no monthly bill</a></p>
 <p style="margin:.4em 0"><a href="https://tallylflint-art.github.io/off-grid/" style="font-size:1.12em;color:#2b6cb0">☀️ Solar &amp; Off-Grid Power</a></p>
 <p style="margin:.4em 0"><a href="https://tallylflint-art.github.io/advertise/" style="font-size:1.12em;color:#2b6cb0">📣 Advertise With AntiScam™</a></p>
+<p style="margin:.4em 0"><a href="https://tallylflint-art.github.io/store/#sponsor" style="font-size:1.12em;color:#2b6cb0">🤝 Sponsor AntiScam™ — $25 / $50 / $150</a></p>
 <p style="margin:.4em 0"><a href="https://tallylflint-art.github.io/video-service/" style="font-size:1.12em;color:#2b6cb0">🎥 Business Promo Videos</a></p>
 <p style="margin:.4em 0"><a href="https://tallylflint-art.github.io/far-side-wire/" style="font-size:1.12em;color:#2b6cb0">🔭 The Far Side Wire — the record, on the record</a></p>
 <p style="margin:.4em 0"><a href="https://tallylflint-art.github.io/service-terms/" style="font-size:1.12em;color:#2b6cb0">📜 Service Terms &amp; 30-Day Guarantee</a></p>
 </nav>
 <footer>AntiScam™, Columbus, Georgia. Questions? tallylflint@gmail.com · <a href="https://tallylflint-art.github.io/">AntiScam™ home</a> · <a href="https://tallylflint-art.github.io/compare/">Compare us side by side</a><p><strong>Help me help you™</strong></p></footer>
 
+<script>function shareStore(){var t='AntiScam Store - scam checks by a real team, a free scam checker, and backup power. One payment, no monthly bill.';var u='https://tallylflint-art.github.io/store/';if(navigator.share){navigator.share({title:'AntiScam Store',text:t,url:u}).catch(function(){});}else{window.open('https://wa.me/?text='+encodeURIComponent(t+' '+u),'_blank');}}</script>
 <script>(function(){try{fetch('https://abacus.jasoncameron.dev/hit/antiscam-counter-x9k2/page-store',{keepalive:true}).catch(function(){});}catch(e){}})();</script>
 </body>
 </html>

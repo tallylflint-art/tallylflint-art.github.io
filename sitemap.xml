@@ -2,8 +2,31 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://tallylflint-art.github.io/</loc>
-<loc>https://tallylflint-art.github.io/store/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://tallylflint-art.github.io/store/</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://tallylflint-art.github.io/advertise/</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://tallylflint-art.github.io/compare/</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://tallylflint-art.github.io/far-side-wire/</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://tallylflint-art.github.io/share/</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://tallylflint-art.github.io/video-service/</loc>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://tallylflint-art.github.io/is-this-text-message-a-scam/</loc>
@@ -151,7 +174,7 @@
   </url>
   <url>
     <loc>https://tallylflint-art.github.io/news/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url><loc>https://tallylflint-art.github.io/explore/</loc></url>
 </urlset>

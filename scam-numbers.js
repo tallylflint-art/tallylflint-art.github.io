@@ -22,5 +22,11 @@ window.ANTISCAM_SCAM_NUMBERS = [
     "label": "Fake $760 Daylendzone loan text — loan bait asking you to verify to proceed",
     "number": "+18334991431",
     "source": "customer report"
+  },
+  {
+    "date_reported": "2026-12-11",
+    "label": "Free iPad quiz ads at recommendcentral.com — quiz-funnel bait that harvests your personal info and walks you into paid offers; no iPad is ever delivered",
+    "number": "recommendcentral.com",
+    "source": "customer report"
   }
 ];

@@ -12,6 +12,9 @@ h1{font-size:1.6em;line-height:1.25}
 h2{font-size:1.3em;margin-top:1.6em}
 textarea,input[type=text],input[type=password]{width:100%;box-sizing:border-box;font-size:19px;padding:.6em;border:2px solid #555;border-radius:6px}
 button.go{background:#0b4da2;color:#fff;font-size:20px;font-weight:bold;border:0;border-radius:6px;padding:.6em 1.2em;cursor:pointer;margin-top:.5em}
+.topcheck{border:4px solid #0b4da2;background:#eef3fa;border-radius:12px;padding:1em;margin:1em 0}
+.topcheck h2{margin-top:0;font-size:1.5em}
+button.big{width:100%;font-size:26px;padding:.9em 1em;border-radius:10px}
 button.sample{background:#eef3fa;border:1px solid #0b4da2;color:#0b4da2;border-radius:20px;padding:.3em .9em;margin:.2em .2em .2em 0;cursor:pointer;font-size:16px}
 .result{border:2px solid #555;border-radius:8px;padding:1em;margin-top:1em;display:none}
 .result.danger{border-color:#b00020;background:#fdf0f0}
@@ -33,6 +36,16 @@ footer{border-top:1px solid #999;margin-top:2em;padding-top:1em}
 <h1>Is this message a scam? Check it free.</h1>
 <p>Got a text, email, or call that feels off? Do not guess. Check it first — it takes less than a minute.</p>
 
+<div class="topcheck">
+<h2>👇 Paste it here — get your answer</h2>
+<p>A message that feels off? A number you don't trust? <strong>Drop it in the box</strong> — a whole email, a text, or just a phone number. The checker figures out which one it is and hands you a straight answer.</p>
+<textarea id="anyInput" rows="5" placeholder="Paste the message here — or type the phone number"></textarea>
+<button class="go big" id="anyBtn">✅ CHECK IT NOW — FREE</button>
+<div class="alertbox" id="anyAlert"></div>
+<div class="result" id="anyResult"></div>
+<p class="small">FREE — no card, no sign-up. What you paste stays on your own device.</p>
+</div>
+
 <h2>How the free checker works — 3 simple steps</h2>
 <ol>
 <li>Copy the sketchy email or message.</li>
@@ -49,12 +62,6 @@ footer{border-top:1px solid #999;margin-top:2em;padding-top:1em}
 <p>Email the message and the number to <a href="mailto:tallylflint@gmail.com">tallylflint@gmail.com</a> — our team replies with the verdicts.</p>
 
 
-<h2>One box checks it all</h2>
-<p>A message that feels off? A number you don't trust? <strong>Drop it in the box</strong> — a whole email, a text, or just a phone number. The checker figures out which one it is and hands you a straight answer.</p>
-<textarea id="anyInput" rows="5" placeholder="Paste the message here — or type the phone number"></textarea>
-<button class="go" id="anyBtn">Check it now</button>
-<div class="alertbox" id="anyAlert"></div>
-<div class="result" id="anyResult"></div>
 <p class="small">Rather check one kind at a time? The message box and the number box are right below.</p>
 
 <h2>Check a message</h2>

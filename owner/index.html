@@ -118,5 +118,10 @@ td,th{padding:.4em .3em;border-bottom:1px solid #edf2f7;text-align:left;vertical
 
 <p class="small">AntiScam™ — founded by Tally Flint, Columbus, Georgia. Help me help you™.</p>
 </div>
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/owner/sw.js", { scope: "/owner/" }).catch(function(){});
+}
+</script>
 </body>
 </html>

@@ -10,17 +10,24 @@
 <link rel="apple-touch-icon" href="/owner/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
 <style>
+*{box-sizing:border-box}
+html,body{overflow-x:hidden}
 body{font-family:system-ui,Arial,sans-serif;margin:0;background:#f4f7fa;color:#1a202c}
-.wrap{max-width:760px;margin:0 auto;padding:16px}
-h1{font-size:1.5em;margin:.4em 0 .1em}
-h2{font-size:1.2em;margin:1.2em 0 .4em}
+.wrap{max-width:760px;width:100%;margin:0 auto;padding:16px}
+h1{font-size:1.5em;margin:.4em 0 .1em;overflow-wrap:break-word}
+h2{font-size:1.2em;margin:1.2em 0 .4em;overflow-wrap:break-word}
 .sub{color:#4a5568;margin:.1em 0 1em}
-.card{background:#fff;border:1px solid #dbe4ec;border-radius:12px;padding:14px 16px;margin:.7em 0}
+.card{background:#fff;border:1px solid #dbe4ec;border-radius:12px;padding:14px 16px;margin:.7em 0;max-width:100%}
 .big{font-size:1.6em;font-weight:700}
-a.btn{display:block;padding:.6em .8em;margin:.45em 0;background:#ebf4fa;border:1px solid #bee3f8;border-radius:8px;font-size:1.1em;color:#2b6cb0;text-decoration:none}
+p{overflow-wrap:break-word}
+a.btn{display:block;padding:.6em .8em;margin:.45em 0;background:#ebf4fa;border:1px solid #bee3f8;border-radius:8px;font-size:1.1em;color:#2b6cb0;text-decoration:none;overflow-wrap:break-word}
 a.pay{display:inline-block;padding:.35em .7em;margin:.2em 0;background:#2b6cb0;color:#fff;border-radius:8px;text-decoration:none;font-size:.95em}
-table{width:100%;border-collapse:collapse}
-td,th{padding:.4em .3em;border-bottom:1px solid #edf2f7;text-align:left;vertical-align:top}
+a.door{color:inherit;text-decoration:none;border-bottom:2px solid #90cdf4}
+a.door .arr{color:#2b6cb0;font-weight:700}
+a.pn{color:inherit;text-decoration:none;border-bottom:2px solid #90cdf4}
+table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed}
+table.two td:first-child{width:34%}
+td,th{padding:.4em .3em;border-bottom:1px solid #edf2f7;text-align:left;vertical-align:top;overflow-wrap:break-word}
 .small{color:#4a5568;font-size:.92em}
 </style>
 </head>
@@ -29,13 +36,13 @@ td,th{padding:.4em .3em;border-bottom:1px solid #edf2f7;text-align:left;vertical
 <h1>🔐 Owner's Page — Tally's Monitor</h1>
 <p class="sub">Everything in one place. Updated by Amanda. Numbers carry the date they were true.</p>
 
-<h2>🏠 The Umbrella — TL Flint Media (set Dec 17, 2026)</h2>
+<h2><a class="door" href="https://tallylflint-art.github.io/">🏠 The Umbrella — TL Flint Media (set Dec 17, 2026) <span class="arr">→</span></a></h2>
 <div class="card">
 <p><strong>TL Flint Media</strong> is the roof — like PepsiCo. <strong>AntiScam™ is the head of all</strong> — like Frito-Lay, the big one out front. Each house stays separate, with its own name and its own money, tracked house by house:</p>
-<p>🛡️ <strong>AntiScam™ (the head)</strong> — earns today: the ladder ($10 Starter · $19.99 Basic Audit · $99 Deep Clean), Family Kit $14.99, store + Porch Watch + power gear, sponsors. Affiliates ride here: Aura $65/sale, Nord (pending), District Tech (pending).</p>
-<p>📰 <strong>Just What's Happening (news)</strong> — earns nothing directly. Its job: audience + trust. It runs AntiScam commercials and sends people to the head.</p>
-<p>🎬 <strong>The Series (sci-fi side)</strong> — free now. At 500 subscribers: memberships. At 1,000 + watch hours: ad money. The Origin audiobook is the first sellable product. Subscriptions live ONLY here — never on AntiScam.</p>
-<p>📺 <strong>The Channel (future)</strong> — TL Flint Media channel, sponsored by AntiScam + the sci-fi site. Memberships here fund the growth toward the TV channel.</p>
+<p>🛡️ <a class="door" href="https://tallylflint-art.github.io/store/"><strong>AntiScam™ (the head)</strong> <span class="arr">→</span></a> — earns today: the ladder ($10 Starter · $19.99 Basic Audit · $99 Deep Clean), Family Kit $14.99, store + Porch Watch + power gear, sponsors. Affiliates ride here: Aura $65/sale, Nord (pending), District Tech (pending).</p>
+<p>📰 <a class="door" href="https://tallylflint-art.github.io/news/"><strong>Just What's Happening (news)</strong> <span class="arr">→</span></a> — earns nothing directly. Its job: audience + trust. It runs AntiScam commercials and sends people to the head.</p>
+<p>🎬 <a class="door" href="https://tallylflint-art.github.io/episodes/"><strong>The Series (sci-fi side)</strong> <span class="arr">→</span></a> — free now. At 500 subscribers: memberships. At 1,000 + watch hours: ad money. The Origin audiobook is the first sellable product. Subscriptions live ONLY here — never on AntiScam.</p>
+<p>📺 <a class="door" href="https://tallylflint-art.github.io/hfy/"><strong>The Channel (future)</strong> <span class="arr">→</span></a> — TL Flint Media channel, sponsored by AntiScam + the sci-fi site. Memberships here fund the growth toward the TV channel.</p>
 <p><strong>How money moves:</strong> everything earned lands in Stripe → Chime (business money; SSDI stays in SoFi, always separate). Spend order, Tally's law: <strong>bills first → cushion → daughter's truck fund.</strong> The umbrella itself costs $0 — it's structure, not spending.</p>
 </div>
 
@@ -48,32 +55,33 @@ td,th{padding:.4em .3em;border-bottom:1px solid #edf2f7;text-align:left;vertical
 <a class="btn" href="https://tallylflint-art.github.io/store/">🛒 My Store — every product</a>
 </div>
 
-<h2>🛒 My Products — prices &amp; pay links</h2>
+<h2><a class="door" href="https://tallylflint-art.github.io/store/">🛒 My Products — prices &amp; pay links <span class="arr">→</span></a></h2>
 <div class="card">
-<table>
+<table class="prod">
+<colgroup><col style="width:50%"><col style="width:17%"><col style="width:33%"></colgroup>
 <tr><th>Product</th><th>Price</th><th></th></tr>
-<tr><td>Starter Check</td><td>$10</td><td><a class="pay" href="https://buy.stripe.com/5kQ6oJfdb1nH8zLfCW28806">Pay link</a></td></tr>
-<tr><td>Basic Audit (Phone Cleaner included)</td><td>$19.99</td><td><a class="pay" href="https://buy.stripe.com/8x2bJ34yx9Ud6rDaiC28807">Pay link</a></td></tr>
-<tr><td>Deep Clean (incl. 4 months of team service)</td><td>$99</td><td><a class="pay" href="https://buy.stripe.com/8x214p0ih6I117j62m28801">Pay link</a></td></tr>
-<tr><td>Sponsor</td><td>$25</td><td><a class="pay" href="https://buy.stripe.com/14A7sNd538Q9g2dgH028803">Pay link</a></td></tr>
-<tr><td>Sponsor</td><td>$50</td><td><a class="pay" href="https://buy.stripe.com/4gM3cx0ihgiB9DPaiC28804">Pay link</a></td></tr>
-<tr><td>Sponsor</td><td>$150</td><td><a class="pay" href="https://buy.stripe.com/bJe28taWVd6paHTgH028805">Pay link</a></td></tr>
-<tr><td>Solar Kit</td><td>$229</td><td><a class="pay" href="https://tallylflint-art.github.io/solar-kit/">Product page</a></td></tr>
-<tr><td>Power Station 300W</td><td>$249</td><td><a class="pay" href="https://buy.stripe.com/7sYbJ30ihc2l6rDbmG28809">Pay link</a></td></tr>
-<tr><td>Pro Power Station</td><td>$429</td><td><a class="pay" href="https://buy.stripe.com/dRmfZj7KJ0jD7vH3Ue2880a">Pay link</a></td></tr>
-<tr><td>Battery Upgrade 100Ah</td><td>$249</td><td><a class="pay" href="https://buy.stripe.com/bJe4gB2qpfexcQ1gH02880d">Pay link</a></td></tr>
-<tr><td>Home Backup Bundle</td><td>$449</td><td><a class="pay" href="https://buy.stripe.com/cNifZjc0Z9UdaHT2Qa2880c">Pay link</a></td></tr>
-<tr><td>Solar Panel 200W</td><td>$219</td><td><a class="pay" href="https://buy.stripe.com/aFa14pd537M5aHTcqK2880b">Pay link</a></td></tr>
-<tr><td>Inverter 2000W</td><td>$199</td><td><a class="pay" href="https://buy.stripe.com/7sYbJ3ghfgiBaHTcqK2880m">Pay link</a></td></tr>
-<tr><td>Porch Watch — WiFi Doorbell</td><td>$65.99</td><td><a class="pay" href="https://buy.stripe.com/7sY9AV0ihaYh6rDduO2880i">Pay link</a></td></tr>
-<tr><td>Porch Watch — Screen Doorbell</td><td>$73.99</td><td><a class="pay" href="https://buy.stripe.com/14A3cx9SR2rLeY9bmG2880j">Pay link</a></td></tr>
-<tr><td>Porch Watch — 2-Pack</td><td>$88.99</td><td><a class="pay" href="https://buy.stripe.com/4gM3cx3ut6I12bn9ey2880k">Pay link</a></td></tr>
-<tr><td>Business Promo Video</td><td>$99</td><td><a class="pay" href="https://buy.stripe.com/9B67sNe976I1cQ18au2880l">Pay link</a></td></tr>
+<tr><td><a class="pn" href="https://tallylflint-art.github.io/store/">Starter Check</a></td><td>$10</td><td><a class="pay" href="https://buy.stripe.com/5kQ6oJfdb1nH8zLfCW28806">Pay link</a></td></tr>
+<tr><td><a class="pn" href="https://tallylflint-art.github.io/store/">Basic Audit (Phone Cleaner included)</a></td><td>$19.99</td><td><a class="pay" href="https://buy.stripe.com/8x2bJ34yx9Ud6rDaiC28807">Pay link</a></td></tr>
+<tr><td><a class="pn" href="https://tallylflint-art.github.io/store/">Deep Clean (incl. 4 months of team service)</a></td><td>$99</td><td><a class="pay" href="https://buy.stripe.com/8x214p0ih6I117j62m28801">Pay link</a></td></tr>
+<tr><td><a class="pn" href="https://tallylflint-art.github.io/store/">Sponsor</a></td><td>$25</td><td><a class="pay" href="https://buy.stripe.com/14A7sNd538Q9g2dgH028803">Pay link</a></td></tr>
+<tr><td><a class="pn" href="https://tallylflint-art.github.io/store/">Sponsor</a></td><td>$50</td><td><a class="pay" href="https://buy.stripe.com/4gM3cx0ihgiB9DPaiC28804">Pay link</a></td></tr>
+<tr><td><a class="pn" href="https://tallylflint-art.github.io/store/">Sponsor</a></td><td>$150</td><td><a class="pay" href="https://buy.stripe.com/bJe28taWVd6paHTgH028805">Pay link</a></td></tr>
+<tr><td><a class="pn" href="https://tallylflint-art.github.io/solar-kit/">Solar Kit</a></td><td>$229</td><td><a class="pay" href="https://tallylflint-art.github.io/solar-kit/">Product page</a></td></tr>
+<tr><td><a class="pn" href="https://tallylflint-art.github.io/power-station-300w/">Power Station 300W</a></td><td>$249</td><td><a class="pay" href="https://buy.stripe.com/7sYbJ30ihc2l6rDbmG28809">Pay link</a></td></tr>
+<tr><td><a class="pn" href="https://tallylflint-art.github.io/pro-power-station/">Pro Power Station</a></td><td>$429</td><td><a class="pay" href="https://buy.stripe.com/dRmfZj7KJ0jD7vH3Ue2880a">Pay link</a></td></tr>
+<tr><td><a class="pn" href="https://tallylflint-art.github.io/battery-upgrade-100ah/">Battery Upgrade 100Ah</a></td><td>$249</td><td><a class="pay" href="https://buy.stripe.com/bJe4gB2qpfexcQ1gH02880d">Pay link</a></td></tr>
+<tr><td><a class="pn" href="https://tallylflint-art.github.io/home-backup-bundle/">Home Backup Bundle</a></td><td>$449</td><td><a class="pay" href="https://buy.stripe.com/cNifZjc0Z9UdaHT2Qa2880c">Pay link</a></td></tr>
+<tr><td><a class="pn" href="https://tallylflint-art.github.io/solar-panel-200w/">Solar Panel 200W</a></td><td>$219</td><td><a class="pay" href="https://buy.stripe.com/aFa14pd537M5aHTcqK2880b">Pay link</a></td></tr>
+<tr><td><a class="pn" href="https://tallylflint-art.github.io/inverter-2000w/">Inverter 2000W</a></td><td>$199</td><td><a class="pay" href="https://buy.stripe.com/7sYbJ3ghfgiBaHTcqK2880m">Pay link</a></td></tr>
+<tr><td><a class="pn" href="https://tallylflint-art.github.io/porch-watch/">Porch Watch — WiFi Doorbell</a></td><td>$65.99</td><td><a class="pay" href="https://buy.stripe.com/7sY9AV0ihaYh6rDduO2880i">Pay link</a></td></tr>
+<tr><td><a class="pn" href="https://tallylflint-art.github.io/porch-watch/">Porch Watch — Screen Doorbell</a></td><td>$73.99</td><td><a class="pay" href="https://buy.stripe.com/14A3cx9SR2rLeY9bmG2880j">Pay link</a></td></tr>
+<tr><td><a class="pn" href="https://tallylflint-art.github.io/porch-watch/">Porch Watch — 2-Pack</a></td><td>$88.99</td><td><a class="pay" href="https://buy.stripe.com/4gM3cx3ut6I12bn9ey2880k">Pay link</a></td></tr>
+<tr><td><a class="pn" href="https://tallylflint-art.github.io/video-service/">Business Promo Video</a></td><td>$99</td><td><a class="pay" href="https://buy.stripe.com/9B67sNe976I1cQ18au2880l">Pay link</a></td></tr>
 </table>
 <p class="small">Referrals: 10% back to whoever sent the buyer (max $20), proven by the name in the checkout "Who referred you?" box. Deep Clean special: $10 back with a personal code.</p>
 </div>
 
-<h2>🎬 My Episodes &amp; Stories</h2>
+<h2><a class="door" href="https://tallylflint-art.github.io/episodes/">🎬 My Episodes &amp; Stories <span class="arr">→</span></a></h2>
 <div class="card">
 <a class="btn" href="https://tallylflint-art.github.io/episodes/">🎬 All My Episodes &amp; Stories — both series, one page</a>
 <a class="btn" href="https://tallylflint-art.github.io/compare-omniwatch/">⚖️ Compare: OmniWatch vs AntiScam</a>
@@ -92,7 +100,7 @@ td,th{padding:.4em .3em;border-bottom:1px solid #edf2f7;text-align:left;vertical
 
 <h2>📊 My Numbers <span class="small">(Dec 13, 2026)</span></h2>
 <div class="card">
-<table>
+<table class="two">
 <tr><td>YouTube — AntiScam Shorts channel</td><td>20 subscribers · 5,393 views</td></tr>
 <tr><td>YouTube — Story channel</td><td>2 subscribers · 589 views</td></tr>
 <tr><td>Instagram @tallyflint</td><td>355 followers</td></tr>
@@ -105,7 +113,7 @@ td,th{padding:.4em .3em;border-bottom:1px solid #edf2f7;text-align:left;vertical
 
 <h2>📅 Coming Up</h2>
 <div class="card">
-<table>
+<table class="two">
 <tr><td>Mon Dec 15</td><td>GAP claim check (10am) · Shophand $5,000 grant winner announced (11am)</td></tr>
 <tr><td>Wed Dec 16</td><td>Synergies interview reply due · Freed Fellowship feedback expected</td></tr>
 <tr><td>Thu Dec 17</td><td>Skip $10,000 grant round closes (already submitted — nothing to do)</td></tr>

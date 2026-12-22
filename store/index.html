@@ -61,6 +61,43 @@ footer{border-top:1px solid #999;margin-top:2em;padding-top:1em}
 </section>
 <p><strong>Plain and simple:</strong> tap the one you want. Every button goes straight to that product's secure pay page. No hunting, no maze.</p>
 
+<!-- ANTISCAM-COMMERCIAL-SLOT (Tally's idea, Dec 21, 2026): ONE small commercial, swaps twice a day. Morning = the day's AntiScam 5-second stamp (daily rotation). Evening = the story (Episode 7 embed). Never more than this one slot. -->
+<div id="antiscam-commercial" style="max-width:360px;margin:1.2em auto;border:2px solid #0b4da2;border-radius:12px;padding:.7em;background:#f7fafc;text-align:center">
+<p style="margin:.1em 0 .5em;font-size:.8em;letter-spacing:.06em;color:#555">COMMERCIAL — A QUICK WORD FROM ANTISCAM™, OUR SPONSOR AND OUR OWN COMPANY</p>
+<div id="ac-slot-body"><video src="/store/ad-stamp-5sec-checker.mp4" autoplay muted loop playsinline controls preload="metadata" style="width:100%;height:auto;border-radius:8px" aria-label="AntiScam commercial"></video></div>
+<p id="ac-slot-caption" style="margin:.55em 0 .3em;font-size:.95em">AntiScam™ — check any sketchy message free before you answer it.</p>
+<p style="margin:.2em 0 .1em"><a id="ac-slot-link" href="https://tallylflint-art.github.io/checker/" style="font-weight:bold;color:#0b4da2">👉 TAP: OPEN THE FREE CHECKER</a></p>
+</div>
+<script>
+(function(){
+  var stamps=[
+    {f:'checker',c:'AntiScam™ — check any sketchy message free before you answer it.',t:'👉 TAP: OPEN THE FREE CHECKER',u:'https://tallylflint-art.github.io/checker/'},
+    {f:'freesample',c:'AntiScam™ — our team hand-checks your first message free.',t:'👉 TAP: OPEN THE FREE CHECKER',u:'https://tallylflint-art.github.io/checker/'},
+    {f:'basic',c:'AntiScam™ Basic Audit — our team checks up to 10 emails plus your suspicious numbers. $19.99, one payment.',t:'👉 TAP: GET THE BASIC AUDIT — $19.99',u:'https://buy.stripe.com/8x2bJ34yx9Ud6rDaiC28807'},
+    {f:'deepclean',c:'AntiScam™ Deep Clean — the full sweep of your inbox and phone, plus 4 months of our team checking for you. $99, one payment.',t:'👉 TAP: GET THE DEEP CLEAN — $99',u:'https://buy.stripe.com/8x214p0ih6I117j62m28801'},
+    {f:'porchwatch',c:'Porch Watch — the AntiScam™ doorbell camera that catches porch pirates. From $65.99, one payment.',t:'👉 TAP: SEE PORCH WATCH',u:'https://tallylflint-art.github.io/porch-watch/'}
+  ];
+  var body=document.getElementById('ac-slot-body');
+  var cap=document.getElementById('ac-slot-caption');
+  var link=document.getElementById('ac-slot-link');
+  if(!body||!cap||!link)return;
+  var now=new Date();
+  if(now.getHours()<12){
+    var anchor=new Date(2026,11,19);
+    var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+    var idx=((Math.floor((today-anchor)/86400000)%5)+5)%5;
+    var s=stamps[idx];
+    body.innerHTML='<video src="/store/ad-stamp-5sec-'+s.f+'.mp4" autoplay muted loop playsinline controls preload="metadata" style="width:100%;height:auto;border-radius:8px" aria-label="AntiScam commercial"></video>';
+    cap.textContent=s.c; link.href=s.u; link.textContent=s.t;
+  }else{
+    body.innerHTML='<div style="position:relative;padding-top:56.25%"><iframe src="https://www.youtube.com/embed/Hm1AoNScsr0" title="They Picked the Wrong Planet — Episode 7: The Pants on the Runway" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;border-radius:8px" allowfullscreen loading="lazy"></iframe></div>';
+    cap.textContent='From TL Flint Media: They Picked the Wrong Planet — Episode 7, “The Pants on the Runway.”';
+    link.href='https://tallylflint-art.github.io/episodes/';
+    link.textContent='👉 TAP: ALL EPISODES — FREE TO WATCH';
+  }
+})();
+</script>
+
 <button class="sharebtn" onclick="shareStore()">📤 SEND THIS STORE TO SOMEONE WHO NEEDS IT<small>Know somebody who keeps getting sketchy messages? One tap sends them this whole store.</small></button>
 <p class="small">Want to send just ONE product instead? Use the <a href="https://tallylflint-art.github.io/share/">one-tap share page</a> — tap a product, forward it, done.</p>
 

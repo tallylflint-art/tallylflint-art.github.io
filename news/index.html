@@ -55,7 +55,57 @@ footer{border-top:1px solid #999;margin-top:2em;padding-top:1em}
 <p style="font-size:.95em;margin:.5em 0 0">Tally Flint, Founder — AntiScam™ · help me help you</p>
 </div>
 
+<!-- ANTISCAM-COMMERCIAL-SLOT (Tally's idea, Dec 21, 2026): ONE small commercial, swaps twice a day. Morning = the day's AntiScam 5-second stamp (daily rotation). Evening = the story (Episode 7 embed). Never more than this one slot. -->
+<div id="antiscam-commercial" style="max-width:360px;margin:1.2em auto;border:2px solid #0b4da2;border-radius:12px;padding:.7em;background:#f7fafc;text-align:center">
+<p style="margin:.1em 0 .5em;font-size:.8em;letter-spacing:.06em;color:#555">COMMERCIAL — A QUICK WORD FROM ANTISCAM™, OUR SPONSOR AND OUR OWN COMPANY</p>
+<div id="ac-slot-body"><video src="/store/ad-stamp-5sec-checker.mp4" autoplay muted loop playsinline controls preload="metadata" style="width:100%;height:auto;border-radius:8px" aria-label="AntiScam commercial"></video></div>
+<p id="ac-slot-caption" style="margin:.55em 0 .3em;font-size:.95em">AntiScam™ — check any sketchy message free before you answer it.</p>
+<p style="margin:.2em 0 .1em"><a id="ac-slot-link" href="https://tallylflint-art.github.io/checker/" style="font-weight:bold;color:#0b4da2">👉 TAP: OPEN THE FREE CHECKER</a></p>
+</div>
+<script>
+(function(){
+  var stamps=[
+    {f:'checker',c:'AntiScam™ — check any sketchy message free before you answer it.',t:'👉 TAP: OPEN THE FREE CHECKER',u:'https://tallylflint-art.github.io/checker/'},
+    {f:'freesample',c:'AntiScam™ — our team hand-checks your first message free.',t:'👉 TAP: OPEN THE FREE CHECKER',u:'https://tallylflint-art.github.io/checker/'},
+    {f:'basic',c:'AntiScam™ Basic Audit — our team checks up to 10 emails plus your suspicious numbers. $19.99, one payment.',t:'👉 TAP: GET THE BASIC AUDIT — $19.99',u:'https://buy.stripe.com/8x2bJ34yx9Ud6rDaiC28807'},
+    {f:'deepclean',c:'AntiScam™ Deep Clean — the full sweep of your inbox and phone, plus 4 months of our team checking for you. $99, one payment.',t:'👉 TAP: GET THE DEEP CLEAN — $99',u:'https://buy.stripe.com/8x214p0ih6I117j62m28801'},
+    {f:'porchwatch',c:'Porch Watch — the AntiScam™ doorbell camera that catches porch pirates. From $65.99, one payment.',t:'👉 TAP: SEE PORCH WATCH',u:'https://tallylflint-art.github.io/porch-watch/'}
+  ];
+  var body=document.getElementById('ac-slot-body');
+  var cap=document.getElementById('ac-slot-caption');
+  var link=document.getElementById('ac-slot-link');
+  if(!body||!cap||!link)return;
+  var now=new Date();
+  if(now.getHours()<12){
+    var anchor=new Date(2026,11,19);
+    var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+    var idx=((Math.floor((today-anchor)/86400000)%5)+5)%5;
+    var s=stamps[idx];
+    body.innerHTML='<video src="/store/ad-stamp-5sec-'+s.f+'.mp4" autoplay muted loop playsinline controls preload="metadata" style="width:100%;height:auto;border-radius:8px" aria-label="AntiScam commercial"></video>';
+    cap.textContent=s.c; link.href=s.u; link.textContent=s.t;
+  }else{
+    body.innerHTML='<div style="position:relative;padding-top:56.25%"><iframe src="https://www.youtube.com/embed/Hm1AoNScsr0" title="They Picked the Wrong Planet — Episode 7: The Pants on the Runway" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;border-radius:8px" allowfullscreen loading="lazy"></iframe></div>';
+    cap.textContent='From TL Flint Media: They Picked the Wrong Planet — Episode 7, “The Pants on the Runway.”';
+    link.href='https://tallylflint-art.github.io/episodes/';
+    link.textContent='👉 TAP: ALL EPISODES — FREE TO WATCH';
+  }
+})();
+</script>
+
 <h2>Latest update</h2>
+<article>
+<p class="cat">News — World</p>
+<h3>Kuwait says it shot down incoming missiles and drones; Iran claims a strike on a U.S. Patriot site — damage unconfirmed</h3>
+<p><time datetime="2026-12-21">Monday, December 21, 2026</time> — Kuwait says its air defenses shot down incoming missiles and drones on Monday. Iran claims it struck a U.S. Patriot site. Here is what is confirmed, and what is still only a claim. Reported by Reuters (Dec. 21, 2026), carrying Kuwait's army and the Kuwaiti state news agency; Fox News (Dec. 21, 2026); the Iraq-strike context via Axios, citing a U.S. official. Spotted by Tally Flint via a MeidasTouch headline — checked against the wire reporting before publication.</p>
+<img src="news-iran-kuwait-2026-12-21.jpg" alt="Kuwait City at dusk across Kuwait Bay, with the Kuwait Towers and their blue-green spheres lit up and the city skyline reflected in the water" style="max-width:100%;height:auto;border-radius:6px">
+<p class="credit">Picture: an original illustration made for this page — not a news photo. Reporting: Reuters — Dec 21, 2026 (Kuwait Army / Kuwaiti state news agency; Iranian media carrying the IRGC claim); Fox News — Dec 21, 2026 (Kuwait interception account); Axios — Dec 21, 2026 (U.S. strike in southern Iraq, per a U.S. official).</p>
+<p><strong>What is confirmed:</strong> Kuwait's army said on Monday it is responding to hostile drone and missile threats. Sirens sounded across the country, the Kuwaiti state news agency reported. Kuwait's military says its air defenses intercepted and shot down the incoming missiles and drones.</p>
+<p><strong>What Iran claims:</strong> The Islamic Revolutionary Guard Corps says it fired surface-to-surface missiles at a U.S. Patriot air defense system at Ali Al Salem Air Base in Kuwait — the primary base hosting U.S. Air Force operations in Kuwait. Iran calls it retaliation for an alleged U.S. violation of Iranian airspace and a failed incursion near Jask, on Iran's southern coast.</p>
+<p><strong>What is NOT confirmed:</strong> Whether the Patriot site was hit. Damage and casualties have not been confirmed, and the United States has not confirmed Iran's account. Iran's claim came through Iranian media, reported by Reuters — so tonight, the strike on the Patriot site stands as a claim, not a verified fact.</p>
+<p><strong>The background:</strong> The regional war began on February 28, and Iran has repeatedly targeted bases used by U.S. forces in Gulf countries since then. This same Kuwait base was targeted earlier this month, in an IRGC claim on December 13–14. And on Monday, a U.S. strike in southern Iraq targeted Iranian personnel, a U.S. official told Axios.</p>
+<p><strong>The plain version:</strong> An attack came in over Kuwait — Kuwait confirms that, and says its defenses shot the missiles and drones down. Iran says it hit a Patriot site — that part is unconfirmed.</p>
+<p><strong>Brought to you by AntiScam™</strong> — Real news. Sources named. No spin.</p>
+</article>
 <article>
 <p class="cat">News — World</p>
 <h3>Cuba update: China and the incoming House Foreign Affairs chairman push back on military action — "stop threatening Cuba with force"; "no funds for an illegal war"; no operation ordered</h3>

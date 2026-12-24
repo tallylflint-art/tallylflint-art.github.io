@@ -54,6 +54,8 @@ footer{border-top:1px solid #999;margin-top:2em;padding-top:1em}
 
 <p class="trustbar">AntiScam™ — Columbus, Georgia. Our team helps seniors and kids spot scams before they cost money. The checker on this page is FREE — no card, no sign-up. Questions? tallylflint@gmail.com</p>
 
+<p style="border:2px solid #0b4da2;background:#eef4fb;padding:.75em;text-align:center;font-weight:bold">Publishing since 2011 · Every catch logged in our evidence ledger — one already filed with the FTC (Report #211684490) · Free checker — no card, no catch</p>
+
 <h1>Is this message a scam? Check it free.</h1>
 <p>Got a text, email, or call that feels off? Do not guess. Check it first — it takes less than a minute.</p>
 
@@ -61,6 +63,7 @@ footer{border-top:1px solid #999;margin-top:2em;padding-top:1em}
 <h2 style="margin:.2em 0">🤝 Rather have a PERSON check it? That's free too.</h2>
 <p style="font-size:1.08em">Our team will hand-check <strong>one message and one phone number</strong> for you — free, one time, plain-English verdicts by email. No card, no sign-up.</p>
 <p><a class="go big" style="display:block;text-decoration:none;padding:.9em 1em;background:#0b4da2;color:#fff;font-size:24px;font-weight:bold;border-radius:10px;text-align:center" href="mailto:tallylflint@gmail.com?subject=FREE%20sample%20check%20please&body=Paste%20your%20suspicious%20message%20here%3A%0A%0A%0AAnd%20the%20phone%20number%20here%3A%0A">✉️ EMAIL IT TO OUR TEAM — FREE</a></p>
+<p style="text-align:center;font-size:1.05em">👉 Prefer one big button? <a href="https://tallylflint-art.github.io/scanner/"><strong>Claim your FREE hand-check — one tap</strong></a> — the Scanner page opens your mail already addressed. Paste the message, tap Send, done.</p>
 <p class="small">One free sample per person. We reply by email with the verdicts.</p>
 </div>
 
@@ -308,7 +311,7 @@ function analyzePhone(raw, reportedList){
     if (r.score >= 45) html += "<p><strong>What to do:</strong> do not click, do not reply, do not pay. If it claims to be a company you use, contact that company yourself at its real number or website — never the one in the message.</p>";
     else if (r.score >= 20) html += "<p><strong>What to do:</strong> slow down. Check the sender another way before you answer, and never send money or codes because a message asked.</p>";
     else html += "<p>No scam patterns matched. Still use your judgment — a new trick can look clean. If money, passwords, or codes are requested, stop and check another way.</p>";
-    html += '<p class="small">Want human eyes on it? Your first hand check is FREE — our team checks one message AND one number for you by hand, one free sample per person: email them to tallylflint@gmail.com and our team replies with the verdicts. Want the whole thing? The full version lives on our <a href="https://muse.ai/s/antiscam-xch6xzxwx0xuxdxkxtm/cTpuLhO5Qilzz1zLcOVZBAHhwVIBLxfbSjkENwm6qe4">paid site</a>.</p>';
+    html += '<p class="small">Want human eyes on it? Your first hand check is FREE — our team checks one message AND one number for you by hand, one free sample per person: <a href="https://tallylflint-art.github.io/scanner/"><strong>Claim your FREE hand-check — one tap</strong></a> and our team replies with the verdicts. Want the whole thing? The full version lives on our <a href="https://muse.ai/s/antiscam-xch6xzxwx0xuxdxkxtm/cTpuLhO5Qilzz1zLcOVZBAHhwVIBLxfbSjkENwm6qe4">paid site</a>.</p>';
     box.style.display = "block"; box.className = "result " + cls; box.innerHTML = html;
   });
 
@@ -374,7 +377,7 @@ function analyzePhone(raw, reportedList){
       if (rm.score >= 45) hm += "<p><strong>What to do:</strong> do not click, do not reply, do not pay. If it claims to be a company you use, contact that company yourself at its real number or website — never the one in the message.</p>";
       else if (rm.score >= 20) hm += "<p><strong>What to do:</strong> slow down. Check the sender another way before you answer, and never send money or codes because a message asked.</p>";
       else hm += "<p>No scam patterns matched. Still use your judgment — a new trick can look clean. If money, passwords, or codes are requested, stop and check another way.</p>";
-      hm += '<p class="small">Want human eyes on it? Your first hand check is FREE — our team checks one message AND one number for you by hand, one free sample per person: email them to tallylflint@gmail.com and our team replies with the verdicts. Want the whole thing? The full version lives on our <a href="https://muse.ai/s/antiscam-xch6xzxwx0xuxdxkxtm/cTpuLhO5Qilzz1zLcOVZBAHhwVIBLxfbSjkENwm6qe4">paid site</a>.</p>';
+      hm += '<p class="small">Want human eyes on it? Your first hand check is FREE — our team checks one message AND one number for you by hand, one free sample per person: <a href="https://tallylflint-art.github.io/scanner/"><strong>Claim your FREE hand-check — one tap</strong></a> and our team replies with the verdicts. Want the whole thing? The full version lives on our <a href="https://muse.ai/s/antiscam-xch6xzxwx0xuxdxkxtm/cTpuLhO5Qilzz1zLcOVZBAHhwVIBLxfbSjkENwm6qe4">paid site</a>.</p>';
       box.style.display = "block"; box.className = "result " + clsm; box.innerHTML = hm;
     }
   });

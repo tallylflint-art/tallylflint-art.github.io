@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a4d2a">
+<title>Tru Jerseys Manager</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<style>
+  *{box-sizing:border-box}
+  body{font-family:-apple-system,Arial,Helvetica,sans-serif;font-size:18px;line-height:1.5;color:#14201a;background:#f2f6f3;margin:0;padding:0 0 3em}
+  header{background:#0a4d2a;color:#fff;padding:1em;text-align:center}
+  header .biz{font-size:1.5em;font-weight:bold}
+  header .sub{font-size:.95em;opacity:.9}
+  main{max-width:34em;margin:0 auto;padding:1em}
+  h2{font-size:1.25em;margin:1.4em 0 .5em}
+  button,.btn{display:block;width:100%;min-height:56px;border:none;border-radius:14px;font-size:1.1em;font-weight:bold;padding:.8em 1em;margin:.55em 0;cursor:pointer;text-align:center;text-decoration:none}
+  .green{background:#1c7a1c;color:#fff}
+  .blue{background:#0b4da2;color:#fff}
+  .dark{background:#0a4d2a;color:#fff}
+  .grey{background:#e3e9e5;color:#14201a;border:2px solid #9db3a4}
+  .red{background:#fff;color:#b00020;border:2px solid #b00020}
+  .small{min-height:52px;font-size:1em}
+  .card{background:#fff;border:2px solid #cfe0d4;border-radius:14px;padding:1em;margin:.9em 0}
+  .card img{width:100%;height:auto;border-radius:10px;display:block}
+  .pname{font-weight:bold;font-size:1.2em;margin:.6em 0 .2em}
+  .pline{margin:.15em 0}
+  .status{display:inline-block;font-weight:bold;padding:.25em .8em;border-radius:999px;margin:.3em 0}
+  .forsale{background:#dff3df;color:#14551a}
+  .soldout{background:#fbe3e3;color:#8f1220}
+  .row{display:flex;gap:.5em}
+  .row button{flex:1}
+  label{display:block;font-weight:bold;margin:.9em 0 .3em}
+  input[type=text],input[type=tel],input[type=number],input[type=password],textarea{width:100%;font-size:1.1em;padding:.7em;border:2px solid #9db3a4;border-radius:10px;background:#fff}
+  input[type=file]{font-size:1em;width:100%}
+  .note{font-size:1em;background:#eef7ee;border:2px solid #1c7a1c;border-radius:12px;padding:.8em}
+  .warn{background:#fff7e6;border-color:#c98a00}
+  .hidden{display:none}
+  #pinInput{text-align:center;font-size:1.8em;letter-spacing:.4em}
+  @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-12px)}40%{transform:translateX(12px)}60%{transform:translateX(-8px)}80%{transform:translateX(8px)}}
+  .shake{animation:shake .45s ease}
+  #pinMsg{color:#b00020;font-weight:bold;min-height:1.5em;text-align:center}
+  .center{text-align:center}
+  footer{text-align:center;color:#44554b;padding:1.5em 1em 0;font-size:.95em}
+  #formPhotoPreview{width:100%;border-radius:10px;margin-top:.5em}
+  .toast{background:#14201a;color:#fff;border-radius:12px;padding:.9em;text-align:center;font-weight:bold;margin:.8em 0}
+</style>
+</head>
+<body>
+
+<!-- ============ PIN GATE ============ -->
+<div id="pinScreen">
+  <header>
+    <div class="biz">🏆 Tru Jerseys</div>
+    <div class="sub">Manager — just for Truman</div>
+  </header>
+  <main>
+    <h2 class="center">Type your PIN to open</h2>
+    <input id="pinInput" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="••••">
+    <p class="center">Your PIN is the last 4 numbers of your phone number.</p>
+    <p id="pinMsg"></p>
+    <button class="green" id="pinOpenBtn">Open My Manager</button>
+  </main>
+</div>
+
+<!-- ============ APP ============ -->
+<div id="app" class="hidden">
+  <header>
+    <div class="biz">🏆 Tru Jerseys</div>
+    <div class="sub">Manager — under TL Flint Media</div>
+  </header>
+  <main>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- SEND UPDATE -->
+    <button class="green" id="sendBtn" style="font-size:1.25em;min-height:68px">📩 Send My Update to Tally</button>
+    <p class="note">After the text opens, attach any <strong>NEW photos</strong> in the text, then tap send in your texts.</p>
+    <p id="lastSent" class="center" style="color:#44554b"></p>
+
+    <!-- PRODUCT LIST -->
+    <h2>My Products</h2>
+    <div id="productList"></div>
+
+    <button class="blue" id="addBtn" style="font-size:1.2em;min-height:64px">➕ Add a Product</button>
+
+    <!-- ADD / EDIT FORM -->
+    <div id="formCard" class="card hidden">
+      <h2 id="formTitle" style="margin-top:0">Add a Product</h2>
+
+      <label for="fPhoto">Photo</label>
+      <input type="file" id="fPhoto" accept="image/*">
+      <img id="formPhotoPreview" class="hidden" alt="Product photo preview">
+
+      <label for="fName">Name</label>
+      <input type="text" id="fName" placeholder="Example: Falcons Jersey — Red">
+
+      <label for="fPrice">Price ($)</label>
+      <input type="number" id="fPrice" inputmode="decimal" placeholder="65">
+
+      <label for="fSizes">Sizes</label>
+      <input type="text" id="fSizes" value="All sizes — all colors, all teams">
+
+      <label for="fQty">How many do you have?</label>
+      <input type="text" id="fQty" placeholder="Example: Plenty / 3 left">
+
+      <button class="green" id="saveBtn">💾 Save Product</button>
+      <button class="grey" id="cancelBtn">Cancel</button>
+    </div>
+
+    <!-- MY PAGE -->
+    <h2>My Page</h2>
+    <a class="btn dark" href="https://tallylflint-art.github.io/tru-jerseys/">👀 See My Page</a>
+
+    <!-- SETTINGS -->
+    <h2>Settings</h2>
+    <div class="card">
+      <label for="sBiz">Business name</label>
+      <input type="text" id="sBiz">
+
+      <label for="sPhone">My phone</label>
+      <input type="tel" id="sPhone">
+
+      <label for="sPay">How buyers pay me</label>
+      <input type="text" id="sPay">
+
+      <button class="blue" id="saveSettingsBtn">💾 Save Settings</button>
+
+      <label for="sPin">Change my PIN (4 numbers)</label>
+      <input type="password" id="sPin" inputmode="numeric" maxlength="8" placeholder="New PIN">
+      <button class="grey" id="savePinBtn">Change PIN</button>
+    </div>
+
+    <!-- ADD TO HOME SCREEN -->
+    <h2>Put This App on My Home Screen</h2>
+    <div class="card">
+      <p class="pline"><strong>1.</strong> Tap the <strong>⋮</strong> menu at the top right of Chrome.</p>
+      <p class="pline"><strong>2.</strong> Tap <strong>“Add to Home screen.”</strong></p>
+      <p class="pline"><strong>3.</strong> Tap <strong>“Add.”</strong> Done — Tru Jerseys will sit on your home screen like an app.</p>
+    </div>
+
+  </main>
+  <footer>Tru Jerseys Manager — under TL Flint Media. Help me help you™</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var TALLY = "+17063923113";
+var LS = { pin:"tj_pin", products:"tj_products", changes:"tj_changes", settings:"tj_settings", lastSent:"tj_lastSent" };
+var DEFAULT_SIZES = "All sizes — all colors, all teams";
+
+var SEED = [
+ {name:"Minnesota Vikings Jersey — Jefferson #18 (Purple)", price:65, sizes:DEFAULT_SIZES, qty:"", status:"sale", img:"../img/vikings-jefferson-front.jpg"},
+ {name:"Atlanta Braves Jersey — Black", price:65, sizes:DEFAULT_SIZES, qty:"", status:"sale", img:"../img/braves-black-front.jpg"},
+ {name:"Atlanta Braves Jersey — Sanders #24 (Light Blue)", price:65, sizes:DEFAULT_SIZES, qty:"", status:"sale", img:"../img/braves-sanders-front.jpg"},
+ {name:"Atlanta Braves Jersey — Acuña Jr. #13 (Light Blue)", price:65, sizes:DEFAULT_SIZES, qty:"", status:"sale", img:"../img/braves-acuna-back.jpg"},
+ {name:"Atlanta Falcons Jersey — Sanders #21 (Red)", price:65, sizes:DEFAULT_SIZES, qty:"", status:"sale", img:"../img/falcons-sanders-front.jpg"},
+ {name:"New England Patriots Jersey — Maye #10 (Navy)", price:65, sizes:DEFAULT_SIZES, qty:"", status:"sale", img:"../img/patriots-maye-back.jpg"},
+ {name:"Deion Sanders \"Prime Time\" Graphic Shirt — Black", price:65, sizes:DEFAULT_SIZES, qty:"", status:"sale", img:"../img/sanders-primetime-shirt.jpg"}
+];
+
+function get(k, fallback){ try{ var v = localStorage.getItem(k); return v===null?fallback:JSON.parse(v); }catch(e){ return fallback; } }
+function set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){ alert("Your phone storage is full — the photo may be too big. Try a smaller photo."); } }
+function uid(){ return "p"+Date.now().toString(36)+Math.floor(Math.random()*9999); }
+
+function getPin(){ return get(LS.pin, "5184"); }
+function getProducts(){
+  var p = get(LS.products, null);
+  if(!p){
+    p = SEED.map(function(s){ var o={id:uid()+Math.floor(Math.random()*99999)}; for(var k in s)o[k]=s[k]; return o; });
+    set(LS.products, p);
+  }
+  return p;
+}
+function saveProducts(p){ set(LS.products, p); }
+function getChanges(){ return get(LS.changes, []); }
+function addChange(text){ var c = getChanges(); c.push(text); set(LS.changes, c); }
+function getSettings(){ return get(LS.settings, {biz:"Tru Jerseys", phone:"(706) 325-5184", pay:"Cash App, Apple Pay"}); }
+
+function toast(msg){
+  var t = document.getElementById("toast");
+  t.textContent = msg; t.classList.remove("hidden");
+  setTimeout(function(){ t.classList.add("hidden"); }, 3500);
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+/* ---------- PIN GATE ---------- */
+var pinScreen = document.getElementById("pinScreen");
+var app = document.getElementById("app");
+function tryOpen(){
+  var entered = document.getElementById("pinInput").value.trim();
+  var msg = document.getElementById("pinMsg");
+  if(entered === String(getPin())){
+    pinScreen.classList.add("hidden");
+    app.classList.remove("hidden");
+    render();
+  } else {
+    msg.textContent = "That's not the right PIN — try again. It's the last 4 numbers of your phone number.";
+    var box = document.getElementById("pinInput");
+    box.classList.remove("shake"); void box.offsetWidth; box.classList.add("shake");
+    box.value = "";
+  }
+}
+document.getElementById("pinOpenBtn").addEventListener("click", tryOpen);
+document.getElementById("pinInput").addEventListener("keydown", function(e){ if(e.key==="Enter") tryOpen(); });
+
+/* ---------- PRODUCT LIST ---------- */
+var editingId = null;
+var pendingPhoto = null; // data URL for the form, or existing img
+
+function render(){
+  var list = document.getElementById("productList");
+  var products = getProducts();
+  list.innerHTML = "";
+  if(products.length === 0){
+    list.innerHTML = '<div class="card"><p class="pline">No products yet. Tap <strong>“Add a Product”</strong> below to start.</p></div>';
+  }
+  products.forEach(function(p){
+    var card = document.createElement("div");
+    card.className = "card";
+    var sold = p.status === "soldout";
+    var html = "";
+    if(p.img) html += '<img src="'+p.img.replace(/"/g,"&quot;")+'" alt="">';
+    html += '<div class="pname">'+escapeHtml(p.name)+'</div>';
+    html += '<div class="pline"><strong>Price: $'+escapeHtml(String(p.price))+'</strong></div>';
+    html += '<div class="pline">'+escapeHtml(p.sizes||DEFAULT_SIZES)+'</div>';
+    if(p.qty) html += '<div class="pline">How many: '+escapeHtml(p.qty)+'</div>';
+    html += '<span class="status '+(sold?"soldout":"forsale")+'">'+(sold?"SOLD OUT":"FOR SALE")+'</span>';
+    card.innerHTML = html;
+
+    var row1 = document.createElement("div"); row1.className = "row";
+    var editBtn = document.createElement("button"); editBtn.className = "blue small"; editBtn.textContent = "✏️ Edit";
+    editBtn.addEventListener("click", function(){ openForm(p.id); });
+    var statusBtn = document.createElement("button"); statusBtn.className = "grey small";
+    statusBtn.textContent = sold ? "↩️ Back for Sale" : "🚫 Mark Sold Out";
+    statusBtn.addEventListener("click", function(){ toggleStatus(p.id); });
+    row1.appendChild(editBtn); row1.appendChild(statusBtn);
+
+    var delBtn = document.createElement("button"); delBtn.className = "red small"; delBtn.textContent = "🗑️ Delete";
+    delBtn.addEventListener("click", function(){
+      if(confirm("Delete \""+p.name+"\"? This takes it off your list.")){ deleteProduct(p.id); }
+    });
+
+    card.appendChild(row1); card.appendChild(delBtn);
+    list.appendChild(card);
+  });
+
+  // last sent line
+  var ls = get(LS.lastSent, null);
+  document.getElementById("lastSent").textContent = ls ? ("Last update sent to Tally: "+ls) : "";
+
+  // settings fields
+  var s = getSettings();
+  document.getElementById("sBiz").value = s.biz;
+  document.getElementById("sPhone").value = s.phone;
+  document.getElementById("sPay").value = s.pay;
+}
+
+function escapeHtml(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function toggleStatus(id){
+  var products = getProducts();
+  for(var i=0;i<products.length;i++){
+    if(products[i].id===id){
+      products[i].status = products[i].status==="soldout" ? "sale" : "soldout";
+      addChange((products[i].status==="soldout" ? "Marked SOLD OUT: " : "Back FOR SALE: ") + products[i].name);
+      saveProducts(products); render();
+      toast(products[i].status==="soldout" ? "Marked sold out ✔" : "Back for sale ✔");
+      return;
+    }
+  }
+}
+function deleteProduct(id){
+  var products = getProducts();
+  var name = "";
+  products = products.filter(function(p){ if(p.id===id){ name=p.name; return false; } return true; });
+  saveProducts(products);
+  addChange("Removed: "+name);
+  render(); toast("Deleted ✔");
+}
+
+/* ---------- ADD / EDIT FORM ---------- */
+var formCard = document.getElementById("formCard");
+function openForm(id){
+  editingId = id || null;
+  pendingPhoto = null;
+  document.getElementById("fPhoto").value = "";
+  var preview = document.getElementById("formPhotoPreview");
+  preview.classList.add("hidden"); preview.src = "";
+  if(id){
+    var products = getProducts();
+    for(var i=0;i<products.length;i++) if(products[i].id===id){
+      var p = products[i];
+      document.getElementById("formTitle").textContent = "Edit Product";
+      document.getElementById("fName").value = p.name;
+      document.getElementById("fPrice").value = p.price;
+      document.getElementById("fSizes").value = p.sizes || DEFAULT_SIZES;
+      document.getElementById("fQty").value = p.qty || "";
+      pendingPhoto = p.img || null;
+      if(p.img){ preview.src = p.img; preview.classList.remove("hidden"); }
+    }
+  } else {
+    document.getElementById("formTitle").textContent = "Add a Product";
+    document.getElementById("fName").value = "";
+    document.getElementById("fPrice").value = "";
+    document.getElementById("fSizes").value = DEFAULT_SIZES;
+    document.getElementById("fQty").value = "";
+  }
+  formCard.classList.remove("hidden");
+  formCard.scrollIntoView({behavior:"smooth"});
+}
+document.getElementById("addBtn").addEventListener("click", function(){ openForm(null); });
+document.getElementById("cancelBtn").addEventListener("click", function(){ formCard.classList.add("hidden"); });
+
+document.getElementById("fPhoto").addEventListener("change", function(e){
+  var file = e.target.files && e.target.files[0];
+  if(!file) return;
+  var reader = new FileReader();
+  reader.onload = function(){
+    var img = new Image();
+    img.onload = function(){
+      var maxW = 800;
+      var w = img.width, h = img.height;
+      if(w > maxW){ h = Math.round(h * maxW / w); w = maxW; }
+      var canvas = document.createElement("canvas");
+      canvas.width = w; canvas.height = h;
+      canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+      pendingPhoto = canvas.toDataURL("image/jpeg", 0.8);
+      var preview = document.getElementById("formPhotoPreview");
+      preview.src = pendingPhoto; preview.classList.remove("hidden");
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+});
+
+document.getElementById("saveBtn").addEventListener("click", function(){
+  var name = document.getElementById("fName").value.trim();
+  var price = document.getElementById("fPrice").value.trim();
+  var sizes = document.getElementById("fSizes").value.trim() || DEFAULT_SIZES;
+  var qty = document.getElementById("fQty").value.trim();
+  if(!name){ alert("Please type the product name."); return; }
+  if(!price){ alert("Please type the price."); return; }
+  var products = getProducts();
+  if(editingId){
+    for(var i=0;i<products.length;i++) if(products[i].id===editingId){
+      var old = products[i];
+      var bits = [];
+      if(old.name !== name) bits.push("name");
+      if(String(old.price) !== String(price)) bits.push("price now $"+price);
+      if((old.qty||"") !== qty) bits.push("how many");
+      products[i] = {id:old.id, name:name, price:isNaN(+price)?price:+price, sizes:sizes, qty:qty, status:old.status, img:pendingPhoto||old.img||""};
+      addChange("Changed "+name+(bits.length? " ("+bits.join(", ")+")" : ""));
+    }
+    toast("Saved ✔");
+  } else {
+    products.push({id:uid(), name:name, price:isNaN(+price)?price:+price, sizes:sizes, qty:qty, status:"sale", img:pendingPhoto||""});
+    addChange("Added NEW: "+name+" — $"+price);
+    toast("Added ✔");
+  }
+  saveProducts(products);
+  formCard.classList.add("hidden");
+  render();
+});
+
+/* ---------- SEND UPDATE TO TALLY ---------- */
+document.getElementById("sendBtn").addEventListener("click", function(){
+  var s = getSettings();
+  var products = getProducts();
+  var changes = getChanges();
+  var lines = [];
+  lines.push(s.biz + " — update for Tally");
+  lines.push("");
+  lines.push("MY PRODUCTS:");
+  if(products.length===0) lines.push("(none right now)");
+  products.forEach(function(p){
+    lines.push("• "+p.name+" — $"+p.price+" — "+(p.sizes||DEFAULT_SIZES)+(p.qty? " — Have: "+p.qty : "")+" — "+(p.status==="soldout"?"SOLD OUT":"For sale"));
+  });
+  lines.push("");
+  lines.push("CHANGES SINCE LAST TIME:");
+  if(changes.length===0) lines.push("- No changes — just sending my list.");
+  changes.forEach(function(c){ lines.push("- "+c); });
+  lines.push("");
+  lines.push("Pay me: "+s.pay);
+  lines.push("My phone: "+s.phone);
+  var text = lines.join("\n");
+
+  // Mark as sent (per plan: automatic on tap)
+  var now = new Date();
+  set(LS.lastSent, now.toLocaleDateString()+" "+now.toLocaleTimeString([], {hour:"numeric", minute:"2-digit"}));
+  set(LS.changes, []);
+  render();
+
+  if(navigator.share){
+    navigator.share({text:text}).catch(function(){
+      // if share sheet was closed, still offer the text-message path
+      window.location.href = "sms:"+TALLY+"?&body="+encodeURIComponent(text);
+    });
+  } else {
+    window.location.href = "sms:"+TALLY+"?&body="+encodeURIComponent(text);
+  }
+});
+
+/* ---------- SETTINGS ---------- */
+document.getElementById("saveSettingsBtn").addEventListener("click", function(){
+  set(LS.settings, {
+    biz: document.getElementById("sBiz").value.trim() || "Tru Jerseys",
+    phone: document.getElementById("sPhone").value.trim(),
+    pay: document.getElementById("sPay").value.trim()
+  });
+  toast("Settings saved ✔");
+});
+document.getElementById("savePinBtn").addEventListener("click", function(){
+  var v = document.getElementById("sPin").value.trim();
+  if(!/^\d{4,8}$/.test(v)){ alert("PIN must be numbers only — 4 numbers is best."); return; }
+  set(LS.pin, v);
+  document.getElementById("sPin").value = "";
+  toast("PIN changed ✔");
+});
+})();
+</script>
+</body>
+</html>
